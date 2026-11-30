@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>QA</title>
+    <style>
+      html, body { margin: 0; background: #fff; }
+      iframe { display: block; border: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap"></div>
+    <script>
+      var w = parseInt(new URLSearchParams(location.search).get("w") || "390", 10);
+      var routes = ["/", "/about", "/services", "/doctors", "/results", "/booking", "/faq", "/contact", "/register"];
+      var scale = Math.min(1, (window.innerWidth || 360) / w);
+      var wrap = document.getElementById("wrap");
+      routes.forEach(function (r) {
+        var f = document.createElement("iframe");
+        f.src = r;
+        f.style.width = w + "px";
+        f.style.height = "900px";
+        f.style.transform = "scale(" + scale + ")";
+        f.style.transformOrigin = "top left";
+        f.style.marginBottom = "8px";
+        f.setAttribute("data-route", r);
+        wrap.appendChild(f);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#1b1f26" />
+      <stop offset="55%" stop-color="#121519" />
+      <stop offset="100%" stop-color="#0a0c0f" />
+    </linearGradient>
+
+    <radialGradient id="glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#2f6fd0" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#1e4fbf" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#1e4fbf" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7d8794" />
+      <stop offset="35%" stop-color="#e8edf3" />
+      <stop offset="55%" stop-color="#c3ccd6" />
+      <stop offset="100%" stop-color="#6b7480" />
+    </linearGradient>
+
+    <radialGradient id="glass" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f4f8fc" />
+      <stop offset="60%" stop-color="#c8d3de" />
+      <stop offset="100%" stop-color="#8d9aa8" />
+    </radialGradient>
+
+    <linearGradient id="glove" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3d7fe0" />
+      <stop offset="45%" stop-color="#2a5fbd" />
+      <stop offset="100%" stop-color="#173f86" />
+    </linearGradient>
+
+    <linearGradient id="gloveLight" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+  </defs>
+
+  <!-- پس‌زمینه -->
+  <rect width="800" height="1000" fill="url(#bg)" />
+  <ellipse cx="410" cy="330" rx="400" ry="340" fill="url(#glow)" />
+
+  <!-- نقش شش‌گوش -->
+  <g stroke="#ffffff" stroke-opacity="0.05" fill="none" stroke-width="2">
+    <polygon points="120,120 165,146 165,198 120,224 75,198 75,146" />
+    <polygon points="210,90 255,116 255,168 210,194 165,168 165,116" />
+    <polygon points="120,250 165,276 165,328 120,354 75,328 75,276" />
+    <polygon points="660,150 705,176 705,228 660,254 615,228 615,176" />
+    <polygon points="700,270 745,296 745,348 700,374 655,348 655,296" />
+  </g>
+
+  <!-- نور لبه -->
+  <ellipse cx="360" cy="700" rx="250" ry="290" fill="#2f6fd0" opacity="0.12" filter="url(#soft)" />
+
+  <!-- ابزارها -->
+  <g>
+    <!-- آینه -->
+    <g transform="rotate(-14 400 840)">
+      <rect x="392" y="470" width="15" height="380" rx="7.5" fill="url(#metal)" />
+      <rect x="392" y="470" width="5" height="380" fill="#ffffff" opacity="0.35" />
+      <circle cx="399" cy="448" r="46" fill="url(#glass)" stroke="#aeb9c6" stroke-width="5" />
+      <circle cx="399" cy="448" r="46" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5" />
+      <path d="M370 420 q30 -18 58 2" stroke="#ffffff" stroke-opacity="0.75" stroke-width="6" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- پراب -->
+    <g transform="rotate(9 400 840)">
+      <rect x="393" y="500" width="13" height="350" rx="6.5" fill="url(#metal)" />
+      <path d="M399 500 v-70 q0 -34 22 -52" stroke="#d7dee6" stroke-width="12" fill="none" stroke-linecap="round" />
+      <path d="M399 500 v-70 q0 -34 22 -52" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- پنس -->
+    <g transform="rotate(-30 400 840)">
+      <path d="M398 520 L378 330" stroke="#c9d2dc" stroke-width="11" stroke-linecap="round" />
+      <path d="M402 520 L422 330" stroke="#c9d2dc" stroke-width="11" stroke-linecap="round" />
+      <path d="M398 520 L378 330" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+      <path d="M402 520 L422 330" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round" />
+      <circle cx="398" cy="520" r="10" fill="#aab4c0" />
+    </g>
+
+    <!-- قلم/اسکیلر -->
+    <g transform="rotate(26 400 840)">
+      <rect x="394" y="520" width="12" height="330" rx="6" fill="url(#metal)" />
+      <path d="M400 520 l-16 -62 q-4 -16 8 -22 l14 -6 q12 -4 16 10 l10 60 z" fill="#cbd4de" />
+      <path d="M400 520 l-16 -62 q-4 -16 8 -22" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3" fill="none" />
+    </g>
+  </g>
+
+  <!-- دست (دستکش) -->
+  <g>
+    <!-- مچ -->
+    <rect x="292" y="820" width="236" height="280" rx="80" fill="url(#glove)" />
+    <rect x="292" y="820" width="236" height="280" rx="80" fill="url(#gloveLight)" opacity="0.5" />
+
+    <!-- کف دست -->
+    <path
+      d="M268 900 C252 800 288 742 352 728 C420 714 496 736 532 800 C560 850 552 916 520 960 L300 1000 C276 964 264 936 268 900 Z"
+      fill="url(#glove)"
+    />
+
+    <!-- انگشتان دور ابزار -->
+    <g fill="url(#glove)">
+      <rect x="286" y="742" width="222" height="66" rx="33" transform="rotate(-9 397 775)" />
+      <rect x="272" y="792" width="248" height="70" rx="35" transform="rotate(3 396 827)" />
+      <rect x="286" y="852" width="222" height="66" rx="33" transform="rotate(9 397 885)" />
+      <!-- شست -->
+      <ellipse cx="548" cy="852" rx="58" ry="46" transform="rotate(22 548 852)" />
+    </g>
+
+    <!-- هایلایت انگشتان -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="6" stroke-linecap="round">
+      <path d="M300 770 q90 -26 190 -6" />
+      <path d="M290 820 q100 -20 210 0" />
+      <path d="M300 876 q90 -14 185 2" />
+      <path d="M520 830 q28 18 30 44" />
+    </g>
+
+    <!-- سایه بین انگشتان -->
+    <g fill="#0a1f45" opacity="0.25">
+      <rect x="280" y="812" width="240" height="10" rx="5" />
+      <rect x="280" y="872" width="240" height="10" rx="5" />
+    </g>
+  </g>
+
+  <!-- درخشش‌های محیطی -->
+  <g fill="#7fb2ff" opacity="0.35">
+    <circle cx="150" cy="620" r="4" />
+    <circle cx="660" cy="520" r="3" />
+    <circle cx="700" cy="760" r="5" opacity="0.25" />
+    <circle cx="100" cy="420" r="3" opacity="0.3" />
+  </g>
+
+  <!-- محو شدن پایین -->
+  <rect x="0" y="820" width="800" height="180" fill="#0a0c0f" opacity="0.45" />
+</svg>

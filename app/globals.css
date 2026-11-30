@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  /* پالت برند */
+  --color-navy: #172b4d;
+  --color-navy-deep: #0e1e38;
+  --color-navy-soft: #26456b;
+  --color-header: #315c81;
+  --color-accent: #70b7b1;
+  --color-accent-deep: #4f9a94;
+  --color-accent-soft: #cfe7e5;
+  --color-ink: #2b2b2b;
+  --color-silver: #8c8c8c;
+  --color-sage: #d8ebe9;
+  --color-sage-deep: #a9d2ce;
+  --color-cream: #eaf2f5;
+  --color-mint: #f7fbfc;
+  --color-sky: #cfe1ee;
+
+  --font-sans: "Vazirmatn", "IRANSansX", "IRANSans", Tahoma, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", "Georgia", serif;
+  --font-latin: "Poppins", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 40px -12px rgba(14, 47, 118, 0.18);
+  --shadow-card: 0 24px 60px -30px rgba(14, 47, 118, 0.35);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cardNext {
+  from {
+    opacity: 0.35;
+    transform: translateX(-38px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardPrev {
+  from {
+    opacity: 0.35;
+    transform: translateX(38px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background-color: var(--color-sage);
+    color: var(--color-navy-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy-soft);
+    outline-offset: 3px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+/* ————— scroll reveal ————— */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* اگر جاوااسکریپت غیرفعال باشد، محتوا همیشه دیده شود */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ————— decorative helpers ————— */
+.bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgba(14, 47, 118, 0.14) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.bg-soft-glow {
+  background:
+    radial-gradient(60% 60% at 15% 10%, rgba(169, 192, 224, 0.55) 0%, transparent 70%),
+    radial-gradient(55% 55% at 90% 5%, rgba(199, 218, 211, 0.75) 0%, transparent 70%);
+}
+
+.card-surface {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(14, 47, 118, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ————— before / after slider ————— */
+.ba-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.ba-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 100%;
+  cursor: ew-resize;
+}
+.ba-range::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: 0;
+  cursor: ew-resize;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
+  }
+}
